@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeLabs Report</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 16px;
+        width: 280px;
+        color: #18181b;
+      }
+      h1 { font-size: 16px; margin: 0 0 8px; }
+      p { font-size: 13px; color: #71717a; margin: 0 0 12px; }
+      button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+      }
+      button:hover { background: #1d4ed8; }
+      #status { margin-top: 10px; font-size: 12px; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #18181b; color: #fafafa; }
+        p { color: #a1a1aa; }
+        button { background: #3b82f6; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>SafeLabs Report</h1>
+    <p>Report malicious or unwanted content from the current page.</p>
+    <button id="report-page" type="button">Report this page</button>
+    <div id="status"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

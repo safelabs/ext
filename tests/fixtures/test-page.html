@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SafeLabs Test Page</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      .ad-banner { border: 2px dashed orange; padding: 16px; margin: 16px 0; }
+      #target-image { width: 200px; height: 120px; background: #ccc; display: block; }
+      iframe { width: 300px; height: 150px; border: 1px solid #999; }
+    </style>
+  </head>
+  <body>
+    <h1>Test Page for SafeLabs Extension</h1>
+    <form id="test-form" onsubmit="window.formSubmitted=true; return false;">
+      <input type="text" name="q" placeholder="Search" />
+      <button type="submit">Search</button>
+    </form>
+    <div class="ad-banner" data-ad="true">Sponsored content placeholder</div>
+    <img id="target-image" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect fill='%23666' width='200' height='120'/></svg>" alt="Test image" />
+    <iframe srcdoc="<html><body><p>Iframe content</p></body></html>"></iframe>
+    <div id="content-block">
+      <p>Selectable paragraph one.</p>
+      <p>Selectable paragraph two.</p>
+    </div>
+    <script>
+      window.formSubmitted = false;
+    </script>
+  </body>
+</html>

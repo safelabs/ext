@@ -1,0 +1,37 @@
+{
+  "name": "safelabs-report-ext",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cross-browser extension for reporting malicious/unwanted content",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-icons.mjs && pnpm -r --filter \"@safelabs/core\" --filter \"@safelabs/ui\" --filter \"@safelabs/browser-adapter\" build && pnpm build:chromium && pnpm build:firefox",
+    "build:chromium": "pnpm --filter @safelabs/ext-chromium build",
+    "build:firefox": "pnpm --filter @safelabs/ext-firefox build",
+    "dev:chromium": "pnpm --filter @safelabs/ext-chromium dev",
+    "dev:firefox": "pnpm --filter @safelabs/ext-firefox dev",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "playwright test",
+    "package:chromium": "pnpm build:chromium && node scripts/package.mjs chromium",
+    "package:firefox": "pnpm build:firefox && node scripts/package.mjs firefox",
+    "mock-server": "pnpm --filter @safelabs/mock-backend start"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "@types/webextension-polyfill": "^0.12.1",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
